@@ -1,0 +1,63 @@
+/* TontineClair - feuille de style de la page de connexion et des interfaces */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Animations fluides pour modales et transitions d'écrans */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-view {
+    animation: fadeIn 0.22s ease-out forwards;
+}
+
+.animate-modal {
+    animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Masquer la barre de défilement sur les filtres horizontaux mobiles */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Style du cachet officiel sur le reçu */
+.stamp-validated {
+    border: 2.5px solid #059669;
+    color: #059669;
+    transform: rotate(-4deg);
+    letter-spacing: 0.08em;
+}
+
+/* ================= NAVIGATION SANS JAVASCRIPT (pseudo-classe :target) ================= */
+
+/* Par défaut : on masque l'inscription et toutes les interfaces */
+#inscription,
+.app-page {
+    display: none;
+}
+
+/* La page ciblée par l'adresse (#...) devient visible */
+#inscription:target,
+.app-page:target {
+    display: block;
+}
+
+/* La page de connexion est visible par défaut, sauf si une autre page est ciblée */
+body:has(#inscription:target) #connexion,
+body:has(.app-page:target) #connexion {
+    display: none;
+}
